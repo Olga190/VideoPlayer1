@@ -64,4 +64,12 @@ object VideoUtils {
             }
         }
     }
+
+    @JvmStatic
+    fun getFormattedDuration(durationMs: Long): String {
+        if (durationMs <= 0) return "--:--"
+        val minutes = durationMs / 60000
+        val seconds = (durationMs % 60000) / 1000
+        return String.format("%02d:%02d", minutes, seconds)
+    }
 }
