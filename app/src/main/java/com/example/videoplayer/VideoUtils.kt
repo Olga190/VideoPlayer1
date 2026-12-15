@@ -22,13 +22,10 @@ object VideoUtils {
                     retriever.setDataSource(context, Uri.fromFile(File(videoPath)))
                 }
             }
-
             val durationStr = retriever.extractMetadata(
                 MediaMetadataRetriever.METADATA_KEY_DURATION
             )
-            if (durationStr != null) {
-                return durationStr.toLong()
-            }
+            if (durationStr != null) return durationStr.toLong()
         } catch (e: Exception) {
             e.printStackTrace()
         } finally {
@@ -39,5 +36,32 @@ object VideoUtils {
             }
         }
         return 0
+    }
+
+    @JvmStatic
+    fun getVideoThumbnail(context: Context, videoPath: String): Bitmap? {
+        val retriever = MediaMetadataRetriever()
+        try {
+            if (videoPath.startsWith("http")) {
+                retriever.setDataSource(videoPath, HashMap())
+            } else {
+                val videoFile = File(videoPath)
+                if (videoFile.exists()) {
+                    retriever.setDataSource(videoFile.absolutePath)
+                } else {
+                    retriever.setDataSource(context, Uri.fromFile(File(videoPath)))
+                }
+            }
+            return retriever.getFrameAtTime(1000, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            return null
+        } finally {
+            try {
+                retriever.release()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
     }
 }
