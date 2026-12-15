@@ -1,10 +1,14 @@
 package com.example.videoplayer
 
+import android.graphics.Bitmap
+
 class VideoItem(
     val title: String,
     val videoPath: String,
     var duration: Long
 ) {
+    var thumbnail: Bitmap? = null
+
     val formattedDuration: String
         get() {
             if (duration <= 0) return "--:--"
